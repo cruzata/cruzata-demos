@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Children&#x27;s Dentist &amp; Orthodontist | Dentists in Houston, Texas</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --accent: #0284c7;
+      --soft: #ccfbf1;
+      --text: #0f172a;
+      --muted: #475569;
+      --bg: #f8fafc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+    .cruzata-banner {
+      background: linear-gradient(90deg, #020617, #1e1b4b);
+      color: #fff; padding: 10px 20px; font-size: 13px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .cruzata-banner a {
+      background: #4f46e5; color: #fff; text-decoration: none; padding: 6px 14px;
+      border-radius: 999px; font-weight: 600; font-size: 12px;
+    }
+    header.nav {
+      background: #fff; border-bottom: 1px solid #e2e8f0; padding: 16px 24px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .brand { font-weight: 800; font-size: 20px; color: var(--primary); letter-spacing: -0.02em; }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .btn {
+      display: inline-block; padding: 11px 20px; border-radius: 10px; font-weight: 600;
+      text-decoration: none; font-size: 14px; transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(15,23,42,.12); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-outline { border: 1.5px solid var(--primary); color: var(--primary); background: #fff; }
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #1e293b 100%);
+      color: #fff; padding: 72px 24px;
+    }
+    .container { max-width: 1140px; margin: 0 auto; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 36px; align-items: center; }
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.14);
+      padding: 6px 14px; border-radius: 999px; font-size: 13px; margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(30px, 4vw, 48px); line-height: 1.15; margin-bottom: 16px; letter-spacing: -0.02em; }
+    .hero p { color: #cbd5e1; font-size: 17px; margin-bottom: 26px; max-width: 580px; }
+    .quote-card {
+      background: #fff; color: var(--text); border-radius: 16px; padding: 28px;
+      box-shadow: 0 24px 50px rgba(2,6,23,0.35);
+    }
+    .quote-card h3 { margin-bottom: 6px; font-size: 20px; }
+    .quote-card p { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+    .field { width: 100%; padding: 11px 13px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 10px; font-size: 14px; }
+    .submit-btn { width: 100%; border: 0; cursor: pointer; background: var(--accent); color: #fff; padding: 13px; border-radius: 10px; font-weight: 700; font-size: 15px; }
+    .section { padding: 68px 24px; }
+    .section-title { text-align: center; max-width: 680px; margin: 0 auto 42px; }
+    .section-title h2 { font-size: 32px; margin-bottom: 10px; color: var(--primary); }
+    .section-title p { color: var(--muted); }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
+    .card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 24px;
+      box-shadow: 0 4px 14px rgba(15,23,42,0.04);
+    }
+    .icon-dot {
+      width: 40px; height: 40px; border-radius: 10px; background: var(--soft); color: var(--primary);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 14px;
+    }
+    .card h3 { font-size: 18px; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .trust-strip {
+      background: #fff; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 26px 24px;
+    }
+    .trust-flex { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 20px; text-align: center; }
+    .stat strong { display: block; font-size: 26px; color: var(--primary); }
+    .stat span { font-size: 13px; color: var(--muted); }
+    footer { background: #0f172a; color: #94a3b8; padding: 36px 24px; text-align: center; font-size: 14px; }
+    footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="cruzata-banner">
+    <span>✨ <strong>Custom Website Demo</strong> crafted specifically for <strong>Our Children&#x27;s Dentist &amp; Orthodontist</strong> by <strong>Cruzata</strong></span>
+    <a href="http://cruzata.com/" target="_blank" rel="noopener">Launch This Site with Cruzata →</a>
+  </div>
+
+  <header class="nav">
+    <div class="brand">Our Children&#x27;s Dentist &amp; Orthodontist</div>
+    <div class="nav-actions">
+      <a class="btn btn-outline" href="tel:(555) 123-4567">Call (555) 123-4567</a>
+      <a class="btn btn-primary" href="mailto:hello@company.com" target="_blank" rel="noopener">WhatsApp Us</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill">★ 4.8 Google Rating (42+ Reviews) · Houston, Texas</div>
+        <h1>Trusted Dentists in the USA</h1>
+        <p>Our Children&#x27;s Dentist &amp; Orthodontist delivers reliable, high-quality dentists solutions.</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="#quote" class="btn btn-primary">Request Free Consultation</a>
+          <a href="mailto:hello@company.com" class="btn btn-outline" style="border-color:rgba(255,255,255,.4);color:#fff;background:transparent;">Chat on WhatsApp</a>
+        </div>
+      </div>
+      <div class="quote-card" id="quote">
+        <h3>Get a Fast Quote</h3>
+        <p>Connect directly with Our Children&#x27;s Dentist &amp; Orthodontist in Houston, Texas.</p>
+        <form onsubmit="event.preventDefault(); alert('Demo Form: In your live site, this submits straight to your inbox & CRM!');">
+          <input class="field" type="text" placeholder="Your Full Name" required />
+          <input class="field" type="tel" placeholder="Phone or WhatsApp Number" required />
+          <input class="field" type="email" placeholder="Email Address" required />
+          <textarea class="field" rows="3" placeholder="How can Our Children&#x27;s Dentist &amp; Orthodontist help you today?"></textarea>
+          <button class="submit-btn" type="submit">Request Callback →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-strip">
+    <div class="container trust-flex">
+      <div class="stat"><strong>4.8 ★</strong><span>Verified Google Rating</span></div>
+      <div class="stat"><strong>42+</strong><span>Local Customer Reviews</span></div>
+      <div class="stat"><strong>100%</strong><span>Mobile-First & Fast Load</span></div>
+      <div class="stat"><strong>24/7</strong><span>Lead & Booking Ready</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Core Services at Our Children&#x27;s Dentist &amp; Orthodontist</h2>
+        <p>Designed to convert Google, Instagram, and Facebook visitors in Houston, Texas into booked clients.</p>
+      </div>
+      <div class="grid-4">
+        
+        <div class="card">
+          <div class="icon-dot">01</div>
+          <h3>Cosmetic &amp; Implant Dentistry</h3>
+          <p>Tailored dentists delivery built around fast turnaround, transparent pricing, and 5-star care in Houston.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-dot">02</div>
+          <h3>Emergency Same-Day Care</h3>
+          <p>Tailored dentists delivery built around fast turnaround, transparent pricing, and 5-star care in Houston.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-dot">03</div>
+          <h3>Digital Smile Consultations</h3>
+          <p>Tailored dentists delivery built around fast turnaround, transparent pricing, and 5-star care in Houston.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-dot">04</div>
+          <h3>Flexible Financing Plans</h3>
+          <p>Tailored dentists delivery built around fast turnaround, transparent pricing, and 5-star care in Houston.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Our Children&#x27;s Dentist &amp; Orthodontist</strong> · Houston, Texas · (555) 123-4567 · hello@company.com</p>
+    <p style="margin-top:8px;">Interactive Homepage Mockup built by <a href="http://cruzata.com/" style="color:#818cf8;">Cruzata</a> (https://cruzata.in)</p>
+  </footer>
+</body>
+</html>
