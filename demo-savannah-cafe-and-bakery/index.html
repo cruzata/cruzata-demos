@@ -4,172 +4,206 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Savannah Cafe and Bakery | Bakeries in Houston, Texas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #7c2d12;
-      --accent: #ea580c;
-      --soft: #ffedd5;
+      --primary: #4a1d2c;
+      --accent: #e11d48;
+      --surface: #fff9fb;
+      --soft: #ffe4e6;
       --text: #0f172a;
       --muted: #475569;
-      --bg: #f8fafc;
+      --border: #e2e8f0;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
-    .cruzata-banner {
-      background: linear-gradient(90deg, #020617, #1e1b4b);
-      color: #fff; padding: 10px 20px; font-size: 13px;
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--surface);
+      line-height: 1.6;
+    }
+    h1, h2, h3, .brand { font-family: 'Playfair Display', Georgia, serif; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+
+    /* Cruzata Preview Strip */
+    .cruzata-bar {
+      background: #020617; color: #f8fafc; padding: 10px 20px; font-size: 13px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.12);
+      position: sticky; top: 0; z-index: 999; border-bottom: 1px solid rgba(255,255,255,.14);
     }
-    .cruzata-banner a {
-      background: #4f46e5; color: #fff; text-decoration: none; padding: 6px 14px;
-      border-radius: 999px; font-weight: 600; font-size: 12px;
+    .cruzata-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .cz-btn {
+      padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      text-decoration: none; cursor: pointer; border: 1px solid rgba(255,255,255,.22);
+      background: rgba(255,255,255,.08); color: #fff;
     }
-    header.nav {
-      background: #fff; border-bottom: 1px solid #e2e8f0; padding: 16px 24px;
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    .cz-btn-primary { background: #4f46e5; border-color: #4f46e5; }
+    .audit-modal {
+      display: none; position: fixed; inset: 0; background: rgba(2,6,23,.72);
+      z-index: 1000; align-items: center; justify-content: center; padding: 20px;
     }
-    .brand { font-weight: 800; font-size: 20px; color: var(--primary); letter-spacing: -0.02em; }
-    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .audit-modal.open { display: flex; }
+    .audit-box {
+      background: #fff; color: #0f172a; border-radius: 16px; max-width: 560px; width: 100%;
+      padding: 26px; box-shadow: 0 24px 60px rgba(0,0,0,.35);
+    }
+    .audit-box ul { margin: 14px 0 20px 18px; font-size: 14px; color: #334155; }
+    .audit-box li { margin-bottom: 8px; }
+
+    /* Shared UI primitives */
+    header.site-nav {
+      background: #fff; border-bottom: 1px solid var(--border); padding: 15px 0;
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .brand { font-size: 21px; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; }
+    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .nav-links a.link { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
     .btn {
-      display: inline-block; padding: 11px 20px; border-radius: 10px; font-weight: 600;
-      text-decoration: none; font-size: 14px; transition: transform .15s ease, box-shadow .15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 11px 20px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      text-decoration: none; cursor: pointer; border: 0; transition: transform .15s, box-shadow .15s;
     }
-    .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(15,23,42,.12); }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-outline { border: 1.5px solid var(--primary); color: var(--primary); background: #fff; }
-    .hero {
-      background: linear-gradient(135deg, var(--primary) 0%, #1e293b 100%);
-      color: #fff; padding: 72px 24px;
-    }
-    .container { max-width: 1140px; margin: 0 auto; }
-    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 36px; align-items: center; }
-    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(15,23,42,.12); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,.12); color: #fff; border: 1.5px solid rgba(255,255,255,.35); }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+
     .pill {
-      display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.14);
-      padding: 6px 14px; border-radius: 999px; font-size: 13px; margin-bottom: 18px;
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px;
+      border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 16px;
     }
-    .hero h1 { font-size: clamp(30px, 4vw, 48px); line-height: 1.15; margin-bottom: 16px; letter-spacing: -0.02em; }
-    .hero p { color: #cbd5e1; font-size: 17px; margin-bottom: 26px; max-width: 580px; }
-    .quote-card {
-      background: #fff; color: var(--text); border-radius: 16px; padding: 28px;
-      box-shadow: 0 24px 50px rgba(2,6,23,0.35);
-    }
-    .quote-card h3 { margin-bottom: 6px; font-size: 20px; }
-    .quote-card p { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
-    .field { width: 100%; padding: 11px 13px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 10px; font-size: 14px; }
-    .submit-btn { width: 100%; border: 0; cursor: pointer; background: var(--accent); color: #fff; padding: 13px; border-radius: 10px; font-weight: 700; font-size: 15px; }
-    .section { padding: 68px 24px; }
-    .section-title { text-align: center; max-width: 680px; margin: 0 auto 42px; }
-    .section-title h2 { font-size: 32px; margin-bottom: 10px; color: var(--primary); }
-    .section-title p { color: var(--muted); }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+
     .card {
-      background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 24px;
-      box-shadow: 0 4px 14px rgba(15,23,42,0.04);
+      background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+      box-shadow: 0 4px 18px rgba(15,23,42,.04);
     }
-    .icon-dot {
-      width: 40px; height: 40px; border-radius: 10px; background: var(--soft); color: var(--primary);
-      display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 14px;
+    .field {
+      width: 100%; padding: 11px 13px; border: 1px solid #cbd5e1; border-radius: 9px;
+      margin-bottom: 10px; font-size: 14px; font-family: inherit; background: #fff;
     }
-    .card h3 { font-size: 18px; margin-bottom: 8px; }
-    .card p { font-size: 14px; color: var(--muted); }
-    .trust-strip {
-      background: #fff; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 26px 24px;
+    .section { padding: 68px 0; }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 38px; }
+    .section-head h2 { font-size: clamp(26px, 3vw, 36px); color: var(--primary); margin-bottom: 8px; }
+    .section-head p { color: var(--muted); }
+
+    .tab-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; }
+    .tab-pill {
+      padding: 9px 18px; border-radius: 999px; border: 1px solid var(--border);
+      background: #fff; color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer;
     }
-    .trust-flex { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 20px; text-align: center; }
-    .stat strong { display: block; font-size: 26px; color: var(--primary); }
-    .stat span { font-size: 13px; color: var(--muted); }
-    footer { background: #0f172a; color: #94a3b8; padding: 36px 24px; text-align: center; font-size: 14px; }
-    footer strong { color: #fff; }
+    .tab-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: grid; }
+
+    footer.site-footer {
+      background: #0f172a; color: #94a3b8; padding: 38px 0; text-align: center; font-size: 14px;
+    }
+    footer.site-footer strong { color: #fff; }
   </style>
 </head>
 <body>
-  <div class="cruzata-banner">
-    <span>✨ <strong>Custom Website Demo</strong> crafted specifically for <strong>Savannah Cafe and Bakery</strong> by <strong>Cruzata</strong></span>
-    <a href="http://cruzata.com/" target="_blank" rel="noopener">Launch This Site with Cruzata →</a>
+  <div class="cruzata-bar">
+    <span>✨ <strong>Artisan Bakery & Custom Orders Demo</strong> crafted for <strong>Savannah Cafe and Bakery</strong> by <strong>Cruzata</strong></span>
+    <div class="cruzata-actions">
+      <button class="cz-btn" onclick="document.getElementById('auditModal').classList.add('open')">Why We Built This (4 Fixes)</button>
+      <a class="cz-btn cz-btn-primary" href="http://cruzata.com/" target="_blank" rel="noopener">Launch With Cruzata →</a>
+    </div>
   </div>
 
-  <header class="nav">
-    <div class="brand">Savannah Cafe and Bakery</div>
-    <div class="nav-actions">
-      <a class="btn btn-outline" href="tel:(555) 123-4567">Call (555) 123-4567</a>
-      <a class="btn btn-primary" href="mailto:hello@company.com" target="_blank" rel="noopener">WhatsApp Us</a>
+  <div class="audit-modal" id="auditModal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="audit-box">
+      <h3 style="font-size:20px; margin-bottom:6px;">Website Audit for Savannah Cafe and Bakery</h3>
+      <p style="font-size:13px; color:#475569;">Current Web Presence: <strong>No dedicated website found</strong></p>
+      <ul><li>No dedicated website found — potential customers searching &#x27;bakeries&#x27; on Google cannot find or book with Savannah Cafe and Bakery.</li><li>Missing 24/7 online lead capture, quote request form, and automated WhatsApp/phone click-to-contact.</li><li>Relying solely on directories or social profiles limits Google Search visibility and local SEO authority.</li><li>Competitors with modern websites capture high-intent US customers even when Savannah Cafe and Bakery has strong local reputation.</li></ul>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="btn btn-outline" onclick="document.getElementById('auditModal').classList.remove('open')">Back to Demo</button>
+        <a class="btn btn-accent" href="http://cruzata.com/" target="_blank" rel="noopener">Book 10-Min Walkthrough</a>
+      </div>
     </div>
-  </header>
+  </div>
 
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="pill">★ 4.8 Google Rating (42+ Reviews) · Houston, Texas</div>
-        <h1>Trusted Bakeries in the USA</h1>
-        <p>Savannah Cafe and Bakery delivers reliable, high-quality bakeries solutions.</p>
-        <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <a href="#quote" class="btn btn-primary">Request Free Consultation</a>
-          <a href="mailto:hello@company.com" class="btn btn-outline" style="border-color:rgba(255,255,255,.4);color:#fff;background:transparent;">Chat on WhatsApp</a>
+  
+    <header class="site-nav">
+      <div class="container nav-inner">
+        <div class="brand">Savannah Cafe and Bakery</div>
+        <div class="nav-links">
+          <a class="link" href="#menu">Menu</a>
+          <a class="link" href="#reserve">Reserve / Order</a>
+          <a class="btn btn-accent" href="https://wa.me/8005550199" target="_blank">Order on WhatsApp</a>
         </div>
       </div>
-      <div class="quote-card" id="quote">
-        <h3>Get a Fast Quote</h3>
-        <p>Connect directly with Savannah Cafe and Bakery in Houston, Texas.</p>
-        <form onsubmit="event.preventDefault(); alert('Demo Form: In your live site, this submits straight to your inbox & CRM!');">
-          <input class="field" type="text" placeholder="Your Full Name" required />
-          <input class="field" type="tel" placeholder="Phone or WhatsApp Number" required />
-          <input class="field" type="email" placeholder="Email Address" required />
-          <textarea class="field" rows="3" placeholder="How can Savannah Cafe and Bakery help you today?"></textarea>
-          <button class="submit-btn" type="submit">Request Callback →</button>
-        </form>
+    </header>
+    <section style="background:linear-gradient(135deg, var(--primary) 0%, #431407 100%); color:#fff; padding:76px 0;">
+      <div class="container grid-2">
+        <div>
+          <div class="pill" style="background:rgba(255,255,255,.15);">★ 4.8 Rating (64+ Guests) · Houston, Texas</div>
+          <h1 style="font-size:clamp(32px,4.2vw,52px); line-height:1.12; margin-bottom:16px;">Trusted Bakeries in the USA</h1>
+          <p style="color:#fed7aa; font-size:17px; margin-bottom:26px;">Savannah Cafe and Bakery delivers reliable, high-quality bakeries solutions.</p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="#reserve" class="btn btn-accent">Order Custom Cake / Catering</a>
+            <a href="#menu" class="btn btn-ghost">Explore Menu</a>
+          </div>
+        </div>
+        <div class="card" id="reserve" style="color:var(--text);">
+          <h3 style="font-size:22px; margin-bottom:6px;">Order Custom Cake / Catering</h3>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">Instant confirmation from Savannah Cafe and Bakery in Houston.</p>
+          <form onsubmit="event.preventDefault(); handleDemoForm(this, 'Reservation/Order received! On your live site this notifies your front desk & WhatsApp.');">
+            <input class="field" placeholder="Your Name" required />
+            <input class="field" type="tel" placeholder="Phone / WhatsApp Number" required />
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <input class="field" type="date" required />
+              <input class="field" type="number" min="1" value="4" placeholder="Guests" />
+            </div>
+            <textarea class="field" rows="2" placeholder="Special requests or order notes..."></textarea>
+            <button class="btn btn-accent" style="width:100%;" type="submit">Confirm Request →</button>
+            <p class="form-feedback" style="display:none;margin-top:10px;font-size:12px;color:#059669;font-weight:700;"></p>
+          </form>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <h2>Crafted Fresh in Houston</h2>
+          <p>Interactive menu preview designed to convert hungry local searchers into direct orders without third-party fees.</p>
+        </div>
+        <div class="tab-row"><button class="tab-pill active" data-tab-btn="menu" onclick="switchDemoTab('menu', 0, this)">Signature Cakes</button><button class="tab-pill " data-tab-btn="menu" onclick="switchDemoTab('menu', 1, this)">Artisan Breads</button><button class="tab-pill " data-tab-btn="menu" onclick="switchDemoTab('menu', 2, this)">Event Catering</button></div>
+        <div id="menu-0" data-tab-group="menu" class="tab-panel grid-2 active" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3 style="font-size:18px;">Signature House Favorite</h3><strong style="color:var(--accent);">$18</strong></div><p style="font-size:14px;color:var(--muted);">Crafted fresh with locally sourced ingredients.</p></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3 style="font-size:18px;">Chef's Seasonal Platter</h3><strong style="color:var(--accent);">$24</strong></div><p style="font-size:14px;color:var(--muted);">Prepared to order for dine-in or pickup.</p></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3 style="font-size:18px;">Family Combo Box</h3><strong style="color:var(--accent);">$46</strong></div><p style="font-size:14px;color:var(--muted);">Generous portions ready for sharing.</p></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3 style="font-size:18px;">Artisan Dessert Trio</h3><strong style="color:var(--accent);">$14</strong></div><p style="font-size:14px;color:var(--muted);">House-made sweet finish.</p></div></div><div id="menu-1" data-tab-group="menu" class="tab-panel grid-2 " style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3 style="font-size:18px;">Classic Artisan Selection</h3><strong style="color:var(--accent);">$14</strong></div><p style="font-size:14px;color:var(--muted);">Traditional recipe perfected over years.</p></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3 style="font-size:18px;">Fresh Market Pairing</h3><strong style="color:var(--accent);">$16</strong></div><p style="font-size:14px;color:var(--muted);">Crisp seasonal flavors made daily.</p></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3 style="font-size:18px;">Executive Lunch Box</h3><strong style="color:var(--accent);">$19</strong></div><p style="font-size:14px;color:var(--muted);">Fast pickup for busy teams.</p></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3 style="font-size:18px;">Signature Beverage</h3><strong style="color:var(--accent);">$6</strong></div><p style="font-size:14px;color:var(--muted);">House-crafted refreshment.</p></div></div><div id="menu-2" data-tab-group="menu" class="tab-panel grid-2 " style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3 style="font-size:18px;">Corporate Gathering (15+)</h3><strong style="color:var(--accent);">Custom</strong></div><p style="font-size:14px;color:var(--muted);">Delivered hot & ready to serve.</p></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3 style="font-size:18px;">Celebration Package</h3><strong style="color:var(--accent);">Custom</strong></div><p style="font-size:14px;color:var(--muted);">Tailored menu for birthdays & milestones.</p></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3 style="font-size:18px;">Weekend Brunch Spread</h3><strong style="color:var(--accent);">Custom</strong></div><p style="font-size:14px;color:var(--muted);">Crowd-pleasing platter options.</p></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3 style="font-size:18px;">Express Pickup Tray</h3><strong style="color:var(--accent);">$85</strong></div><p style="font-size:14px;color:var(--muted);">Ready in 2 hours with online order.</p></div></div>
+      </div>
+    </section>
 
-  <section class="trust-strip">
-    <div class="container trust-flex">
-      <div class="stat"><strong>4.8 ★</strong><span>Verified Google Rating</span></div>
-      <div class="stat"><strong>42+</strong><span>Local Customer Reviews</span></div>
-      <div class="stat"><strong>100%</strong><span>Mobile-First & Fast Load</span></div>
-      <div class="stat"><strong>24/7</strong><span>Lead & Booking Ready</span></div>
-    </div>
-  </section>
-
-  <section class="section">
+  <footer class="site-footer">
     <div class="container">
-      <div class="section-title">
-        <h2>Core Services at Savannah Cafe and Bakery</h2>
-        <p>Designed to convert Google, Instagram, and Facebook visitors in Houston, Texas into booked clients.</p>
-      </div>
-      <div class="grid-4">
-        
-        <div class="card">
-          <div class="icon-dot">01</div>
-          <h3>Custom Celebration Cakes</h3>
-          <p>Tailored bakeries delivery built around fast turnaround, transparent pricing, and 5-star care in Houston.</p>
-        </div>
-
-        <div class="card">
-          <div class="icon-dot">02</div>
-          <h3>Daily Artisan Breads</h3>
-          <p>Tailored bakeries delivery built around fast turnaround, transparent pricing, and 5-star care in Houston.</p>
-        </div>
-
-        <div class="card">
-          <div class="icon-dot">03</div>
-          <h3>Corporate Pastry Catering</h3>
-          <p>Tailored bakeries delivery built around fast turnaround, transparent pricing, and 5-star care in Houston.</p>
-        </div>
-
-        <div class="card">
-          <div class="icon-dot">04</div>
-          <h3>Express Pickup Orders</h3>
-          <p>Tailored bakeries delivery built around fast turnaround, transparent pricing, and 5-star care in Houston.</p>
-        </div>
-      </div>
+      <p><strong>Savannah Cafe and Bakery</strong> · John Audubon Parkway · (800) 555-0199 · contact@company.com</p>
+      <p style="margin-top:8px;">Custom Bakeries Redesign Concept by <a href="http://cruzata.com/" style="color:#818cf8;" target="_blank" rel="noopener">Cruzata</a></p>
     </div>
-  </section>
-
-  <footer>
-    <p><strong>Savannah Cafe and Bakery</strong> · Houston, Texas · (555) 123-4567 · hello@company.com</p>
-    <p style="margin-top:8px;">Interactive Homepage Mockup built by <a href="http://cruzata.com/" style="color:#818cf8;">Cruzata</a> (https://cruzata.in)</p>
   </footer>
+
+  <script>
+    function switchDemoTab(group, idx, btn) {
+      document.querySelectorAll('[data-tab-group="' + group + '"]').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('[data-tab-btn="' + group + '"]').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById(group + '-' + idx);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+    function handleDemoForm(form, msg) {
+      const note = form.querySelector('.form-feedback');
+      if (note) {
+        note.textContent = msg;
+        note.style.display = 'block';
+      } else {
+        alert(msg);
+      }
+    }
+  </script>
 </body>
 </html>
