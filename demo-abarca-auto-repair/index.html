@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abarca Auto Repair | Fleet Management Companies in Houston, TX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #4f46e5;
+      --surface: #f8fafc;
+      --soft: #e0e7ff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--surface);
+      line-height: 1.6;
+    }
+    h1, h2, h3, .brand { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+
+    /* Cruzata Preview Strip */
+    .cruzata-bar {
+      background: #020617; color: #f8fafc; padding: 10px 20px; font-size: 13px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      position: sticky; top: 0; z-index: 999; border-bottom: 1px solid rgba(255,255,255,.14);
+    }
+    .cruzata-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .cz-btn {
+      padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      text-decoration: none; cursor: pointer; border: 1px solid rgba(255,255,255,.22);
+      background: rgba(255,255,255,.08); color: #fff;
+    }
+    .cz-btn-primary { background: #4f46e5; border-color: #4f46e5; }
+    .audit-modal {
+      display: none; position: fixed; inset: 0; background: rgba(2,6,23,.72);
+      z-index: 1000; align-items: center; justify-content: center; padding: 20px;
+    }
+    .audit-modal.open { display: flex; }
+    .audit-box {
+      background: #fff; color: #0f172a; border-radius: 16px; max-width: 560px; width: 100%;
+      padding: 26px; box-shadow: 0 24px 60px rgba(0,0,0,.35);
+    }
+    .audit-box ul { margin: 14px 0 20px 18px; font-size: 14px; color: #334155; }
+    .audit-box li { margin-bottom: 8px; }
+
+    /* Shared UI primitives */
+    header.site-nav {
+      background: #fff; border-bottom: 1px solid var(--border); padding: 15px 0;
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .brand { font-size: 21px; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; }
+    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .nav-links a.link { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 11px 20px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      text-decoration: none; cursor: pointer; border: 0; transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(15,23,42,.12); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,.12); color: #fff; border: 1.5px solid rgba(255,255,255,.35); }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px;
+      border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 16px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+      box-shadow: 0 4px 18px rgba(15,23,42,.04);
+    }
+    .field {
+      width: 100%; padding: 11px 13px; border: 1px solid #cbd5e1; border-radius: 9px;
+      margin-bottom: 10px; font-size: 14px; font-family: inherit; background: #fff;
+    }
+    .section { padding: 68px 0; }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 38px; }
+    .section-head h2 { font-size: clamp(26px, 3vw, 36px); color: var(--primary); margin-bottom: 8px; }
+    .section-head p { color: var(--muted); }
+
+    .tab-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; }
+    .tab-pill {
+      padding: 9px 18px; border-radius: 999px; border: 1px solid var(--border);
+      background: #fff; color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .tab-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: grid; }
+
+    footer.site-footer {
+      background: #0f172a; color: #94a3b8; padding: 38px 0; text-align: center; font-size: 14px;
+    }
+    footer.site-footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="cruzata-bar">
+    <span>✨ <strong>Modern Bento & Instant Quote Demo</strong> crafted for <strong>Abarca Auto Repair</strong> by <strong>Cruzata</strong></span>
+    <div class="cruzata-actions">
+      <button class="cz-btn" onclick="document.getElementById('auditModal').classList.add('open')">Why We Built This (4 Fixes)</button>
+      <a class="cz-btn cz-btn-primary" href="http://cruzata.com/" target="_blank" rel="noopener">Launch With Cruzata →</a>
+    </div>
+  </div>
+
+  <div class="audit-modal" id="auditModal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="audit-box">
+      <h3 style="font-size:20px; margin-bottom:6px;">Website Audit for Abarca Auto Repair</h3>
+      <p style="font-size:13px; color:#475569;">Current Web Presence: <strong>No dedicated website found</strong></p>
+      <ul><li>No dedicated website found — potential customers searching &#x27;fleet management companies&#x27; on Google cannot find or book with Abarca Auto Repair.</li><li>Missing 24/7 online lead capture, quote request form, and automated WhatsApp/phone click-to-contact.</li><li>Relying solely on directories or social profiles limits Google Search visibility and local SEO authority.</li><li>Competitors with modern websites capture high-intent US customers even when Abarca Auto Repair has strong local reputation.</li></ul>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="btn btn-outline" onclick="document.getElementById('auditModal').classList.remove('open')">Back to Demo</button>
+        <a class="btn btn-accent" href="http://cruzata.com/" target="_blank" rel="noopener">Book 10-Min Walkthrough</a>
+      </div>
+    </div>
+  </div>
+
+  
+    <header class="site-nav">
+      <div class="container nav-inner">
+        <div class="brand">Abarca Auto Repair</div>
+        <div class="nav-links">
+          <a class="link" href="#solutions">Solutions</a>
+          <a class="btn btn-outline" href="tel:(800) 555-0199">(800) 555-0199</a>
+          <a class="btn btn-accent" href="https://wa.me/8005550199" target="_blank">WhatsApp Us</a>
+        </div>
+      </div>
+    </header>
+    <section style="background:linear-gradient(135deg, #0f172a 0%, #312e81 100%); color:#fff; padding:70px 0;">
+      <div class="container grid-2">
+        <div>
+          <div class="pill" style="background:rgba(255,255,255,.15);">★ 4.8 Rating (64+ Reviews) · Houston, TX</div>
+          <h1 style="font-size:clamp(30px,4vw,48px); line-height:1.14; margin-bottom:16px;">Trusted Fleet Management Companies in the USA</h1>
+          <p style="color:#e0e7ff; font-size:16px; margin-bottom:24px;">Abarca Auto Repair delivers reliable, high-quality fleet management companies solutions.</p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="#quote" class="btn btn-accent">Request Commercial Quote</a>
+            <a href="https://wa.me/8005550199" class="btn btn-ghost" target="_blank">Chat on WhatsApp</a>
+          </div>
+        </div>
+        <div class="card" id="quote" style="color:var(--text);">
+          <h3 style="font-size:20px; margin-bottom:4px;">Request Fast Quote</h3>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Connect with Abarca Auto Repair today.</p>
+          <form onsubmit="event.preventDefault(); handleDemoForm(this, 'Quote request received! Live site notifies your sales team instantly.');">
+            <input class="field" placeholder="Your Full Name" required />
+            <input class="field" type="tel" placeholder="Phone or WhatsApp" required />
+            <input class="field" type="email" placeholder="Work Email" required />
+            <textarea class="field" rows="3" placeholder="Tell us what you need..."></textarea>
+            <button class="btn btn-accent" style="width:100%;" type="submit">Send Request →</button>
+            <p class="form-feedback" style="display:none;margin-top:10px;font-size:12px;color:#059669;font-weight:700;"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="solutions">
+      <div class="container">
+        <div class="section-head">
+          <h2>Why Businesses Choose Abarca Auto Repair</h2>
+          <p>Modern bento showcase built to turn Google, Instagram, and Facebook traffic into booked leads.</p>
+        </div>
+        <div class="grid-4"><div class="card"><div style="color:var(--accent);font-weight:800;font-size:12px;margin-bottom:6px;">01</div><h3 style="font-size:19px;margin-bottom:8px;">Commercial Fleet Maintenance</h3><p style="font-size:14px;color:var(--muted);">Streamlined commercial support in Houston, TX with dedicated account care.</p></div><div class="card"><div style="color:var(--accent);font-weight:800;font-size:12px;margin-bottom:6px;">02</div><h3 style="font-size:19px;margin-bottom:8px;">GPS &amp; Telematics Tracking</h3><p style="font-size:14px;color:var(--muted);">Streamlined commercial support in Houston, TX with dedicated account care.</p></div><div class="card"><div style="color:var(--accent);font-weight:800;font-size:12px;margin-bottom:6px;">03</div><h3 style="font-size:19px;margin-bottom:8px;">Preventive Diagnostics</h3><p style="font-size:14px;color:var(--muted);">Streamlined commercial support in Houston, TX with dedicated account care.</p></div><div class="card"><div style="color:var(--accent);font-weight:800;font-size:12px;margin-bottom:6px;">04</div><h3 style="font-size:19px;margin-bottom:8px;">24/7 Roadside Support</h3><p style="font-size:14px;color:var(--muted);">Streamlined commercial support in Houston, TX with dedicated account care.</p></div></div>
+      </div>
+    </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Abarca Auto Repair</strong> · 9903 Bauman Road · (800) 555-0199 · contact@company.com</p>
+      <p style="margin-top:8px;">Custom Fleet Management Companies Redesign Concept by <a href="http://cruzata.com/" style="color:#818cf8;" target="_blank" rel="noopener">Cruzata</a></p>
+    </div>
+  </footer>
+
+  <script>
+    function switchDemoTab(group, idx, btn) {
+      document.querySelectorAll('[data-tab-group="' + group + '"]').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('[data-tab-btn="' + group + '"]').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById(group + '-' + idx);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+    function handleDemoForm(form, msg) {
+      const note = form.querySelector('.form-feedback');
+      if (note) {
+        note.textContent = msg;
+        note.style.display = 'block';
+      } else {
+        alert(msg);
+      }
+    }
+  </script>
+</body>
+</html>
