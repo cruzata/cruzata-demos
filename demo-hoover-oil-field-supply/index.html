@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoover Oil Field Supply | Oil Field Companies in Winnie, Texas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #18181b;
+      --accent: #eab308;
+      --surface: #f4f4f5;
+      --soft: #fef08a;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--surface);
+      line-height: 1.6;
+    }
+    h1, h2, h3, .brand { font-family: 'Barlow Condensed', system-ui, sans-serif; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+
+    /* Cruzata Preview Strip */
+    .cruzata-bar {
+      background: #020617; color: #f8fafc; padding: 10px 20px; font-size: 13px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      position: sticky; top: 0; z-index: 999; border-bottom: 1px solid rgba(255,255,255,.14);
+    }
+    .cruzata-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .cz-btn {
+      padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      text-decoration: none; cursor: pointer; border: 1px solid rgba(255,255,255,.22);
+      background: rgba(255,255,255,.08); color: #fff;
+    }
+    .cz-btn-primary { background: #4f46e5; border-color: #4f46e5; }
+    .audit-modal {
+      display: none; position: fixed; inset: 0; background: rgba(2,6,23,.72);
+      z-index: 1000; align-items: center; justify-content: center; padding: 20px;
+    }
+    .audit-modal.open { display: flex; }
+    .audit-box {
+      background: #fff; color: #0f172a; border-radius: 16px; max-width: 560px; width: 100%;
+      padding: 26px; box-shadow: 0 24px 60px rgba(0,0,0,.35);
+    }
+    .audit-box ul { margin: 14px 0 20px 18px; font-size: 14px; color: #334155; }
+    .audit-box li { margin-bottom: 8px; }
+
+    /* Shared UI primitives */
+    header.site-nav {
+      background: #fff; border-bottom: 1px solid var(--border); padding: 15px 0;
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .brand { font-size: 21px; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; }
+    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .nav-links a.link { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 11px 20px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      text-decoration: none; cursor: pointer; border: 0; transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(15,23,42,.12); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,.12); color: #fff; border: 1.5px solid rgba(255,255,255,.35); }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px;
+      border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 16px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+      box-shadow: 0 4px 18px rgba(15,23,42,.04);
+    }
+    .field {
+      width: 100%; padding: 11px 13px; border: 1px solid #cbd5e1; border-radius: 9px;
+      margin-bottom: 10px; font-size: 14px; font-family: inherit; background: #fff;
+    }
+    .section { padding: 68px 0; }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 38px; }
+    .section-head h2 { font-size: clamp(26px, 3vw, 36px); color: var(--primary); margin-bottom: 8px; }
+    .section-head p { color: var(--muted); }
+
+    .tab-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; }
+    .tab-pill {
+      padding: 9px 18px; border-radius: 999px; border: 1px solid var(--border);
+      background: #fff; color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .tab-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: grid; }
+
+    footer.site-footer {
+      background: #0f172a; color: #94a3b8; padding: 38px 0; text-align: center; font-size: 14px;
+    }
+    footer.site-footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="cruzata-bar">
+    <span>✨ <strong>Heavy Industrial & Commercial RFP Demo</strong> crafted for <strong>Hoover Oil Field Supply</strong> by <strong>Cruzata</strong></span>
+    <div class="cruzata-actions">
+      <button class="cz-btn" onclick="document.getElementById('auditModal').classList.add('open')">Why We Built This (4 Fixes)</button>
+      <a class="cz-btn cz-btn-primary" href="http://cruzata.com/" target="_blank" rel="noopener">Launch With Cruzata →</a>
+    </div>
+  </div>
+
+  <div class="audit-modal" id="auditModal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="audit-box">
+      <h3 style="font-size:20px; margin-bottom:6px;">Website Audit for Hoover Oil Field Supply</h3>
+      <p style="font-size:13px; color:#475569;">Current Web Presence: <strong>No dedicated website found</strong></p>
+      <ul><li>No dedicated website found — potential customers searching &#x27;oil field companies&#x27; on Google cannot find or book with Hoover Oil Field Supply.</li><li>Missing 24/7 online lead capture, quote request form, and automated WhatsApp/phone click-to-contact.</li><li>Relying solely on directories or social profiles limits Google Search visibility and local SEO authority.</li><li>Competitors with modern websites capture high-intent US customers even when Hoover Oil Field Supply has strong local reputation.</li></ul>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="btn btn-outline" onclick="document.getElementById('auditModal').classList.remove('open')">Back to Demo</button>
+        <a class="btn btn-accent" href="http://cruzata.com/" target="_blank" rel="noopener">Book 10-Min Walkthrough</a>
+      </div>
+    </div>
+  </div>
+
+  
+    <header class="site-nav" style="background:#18181b;border-color:#27272a;color:#fff;">
+      <div class="container nav-inner">
+        <div class="brand" style="color:#eab308;">Hoover Oil Field Supply</div>
+        <div class="nav-links">
+          <a class="link" style="color:#d4d4d8;" href="#caps">Capabilities</a>
+          <a class="btn" style="background:#eab308;color:#09090b;" href="#rfp">Request Bid / RFP</a>
+        </div>
+      </div>
+    </header>
+    <section style="background:#09090b; color:#fff; padding:74px 0; border-bottom:4px solid #eab308;">
+      <div class="container grid-2">
+        <div>
+          <div class="pill" style="background:rgba(234,179,8,.16); color:#fde047;">🦺 Safety-First · Winnie, Texas · Commercial &amp; Field Ready</div>
+          <h1 style="font-size:clamp(34px,4.5vw,56px); line-height:1.06; margin-bottom:16px; text-transform:uppercase;">Trusted Oil Field Companies in the USA</h1>
+          <p style="color:#a1a1aa; font-size:16px; margin-bottom:26px;">Hoover Oil Field Supply delivers reliable, high-quality oil field companies solutions.</p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="#rfp" class="btn" style="background:#eab308;color:#09090b;">Submit Project RFP</a>
+            <a href="tel:(800) 555-0199" class="btn btn-ghost">Call Dispatch: (800) 555-0199</a>
+          </div>
+        </div>
+        <div class="card" id="rfp" style="color:var(--text);">
+          <h3 style="font-size:22px; margin-bottom:4px;">Request Bid / Quote</h3>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Fast commercial &amp; field estimates from Hoover Oil Field Supply.</p>
+          <form onsubmit="event.preventDefault(); handleDemoForm(this, 'RFP submitted! Live site delivers project specs straight to your estimating team.');">
+            <input class="field" placeholder="Company / Project Manager Name" required />
+            <input class="field" type="email" placeholder="Work Email" required />
+            <input class="field" type="tel" placeholder="Direct Phone" required />
+            <textarea class="field" rows="3" placeholder="Project scope, location, timeline..."></textarea>
+            <button class="btn" style="width:100%;background:#18181b;color:#eab308;" type="submit">Submit Estimate Request →</button>
+            <p class="form-feedback" style="display:none;margin-top:10px;font-size:12px;color:#059669;font-weight:700;"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="caps" style="background:#111113;color:#fff;">
+      <div class="container">
+        <div class="section-head">
+          <h2 style="color:#fff;">Core Operational Capabilities</h2>
+          <p style="color:#a1a1aa;">Heavy-duty B2B presentation built to win larger commercial contracts.</p>
+        </div>
+        <div class="grid-4"><div class="card" style="background:#18181b;color:#f4f4f5;border-color:#27272a;"><div style="color:#eab308;font-weight:800;font-size:12px;margin-bottom:6px;">CAPABILITY 01</div><h3 style="font-size:22px;margin-bottom:8px;">Upstream &amp; Midstream Field Services</h3><p style="font-size:14px;color:#a1a1aa;">Engineered for reliability, strict safety compliance, and on-schedule project execution across Texas.</p></div><div class="card" style="background:#18181b;color:#f4f4f5;border-color:#27272a;"><div style="color:#eab308;font-weight:800;font-size:12px;margin-bottom:6px;">CAPABILITY 02</div><h3 style="font-size:22px;margin-bottom:8px;">Safety &amp; Compliance Inspection</h3><p style="font-size:14px;color:#a1a1aa;">Engineered for reliability, strict safety compliance, and on-schedule project execution across Texas.</p></div><div class="card" style="background:#18181b;color:#f4f4f5;border-color:#27272a;"><div style="color:#eab308;font-weight:800;font-size:12px;margin-bottom:6px;">CAPABILITY 03</div><h3 style="font-size:22px;margin-bottom:8px;">Equipment Rental &amp; Logistics</h3><p style="font-size:14px;color:#a1a1aa;">Engineered for reliability, strict safety compliance, and on-schedule project execution across Texas.</p></div><div class="card" style="background:#18181b;color:#f4f4f5;border-color:#27272a;"><div style="color:#eab308;font-weight:800;font-size:12px;margin-bottom:6px;">CAPABILITY 04</div><h3 style="font-size:22px;margin-bottom:8px;">24/7 Wellsite Support</h3><p style="font-size:14px;color:#a1a1aa;">Engineered for reliability, strict safety compliance, and on-schedule project execution across Texas.</p></div></div>
+      </div>
+    </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Hoover Oil Field Supply</strong> · Winnie, Texas · (800) 555-0199 · contact@company.com</p>
+      <p style="margin-top:8px;">Custom Oil Field Companies Redesign Concept by <a href="http://cruzata.com/" style="color:#818cf8;" target="_blank" rel="noopener">Cruzata</a></p>
+    </div>
+  </footer>
+
+  <script>
+    function switchDemoTab(group, idx, btn) {
+      document.querySelectorAll('[data-tab-group="' + group + '"]').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('[data-tab-btn="' + group + '"]').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById(group + '-' + idx);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+    function handleDemoForm(form, msg) {
+      const note = form.querySelector('.form-feedback');
+      if (note) {
+        note.textContent = msg;
+        note.style.display = 'block';
+      } else {
+        alert(msg);
+      }
+    }
+  </script>
+</body>
+</html>
